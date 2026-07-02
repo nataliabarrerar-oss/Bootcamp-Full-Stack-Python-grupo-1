@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <title>Calculadora Sueldo</title>
+
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+        <style>
+            body {
+                background-color: white;
+                margin: 0;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="container bg-light p-3 border shadow">
+            <div class="text-dark">
+                <h1>Calculadora Sueldo</h1>
+                <p>En esta pagina podremos calcular el sueldo de acuerdo a las horas trabajadas.</p>
+            </div>
+            
+            <div class="input-group mt-3">
+                <label class="input-group-text" for="HT">Horas Trabajadas: </label><input type="number" placeholder="Agregue horas" id="HT" class="form-control">
+            </div>
+
+            <div class="input-group mt-3">
+                <label class="input-group-text" for="VH">Valor Hora: </label><input type="number" placeholder="Agregue valor hora" id="VH" class="form-control">
+            </div>
+
+                <div class="col-3 d-grid">
+                    <button class="btn btn-primary" onclick="multiplicar();">Calcular sueldo</button>
+                </div>
+
+                <div class="col-6">
+                     <p class="form-control">Sueldo a pagar: $<span id="Sueldo"> - </span></p>
+                </div>
+            </div>
+
+        </div>
+
+        <script>
+            // Declaración de variables HT y VH
+            // Ambas son variables globales
+            let HT, VH;
+
+            function multiplicar() {
+                HT = Number(document.getElementById("HT").value);
+                VH = Number(document.getElementById("VH").value);
+                Sueldo = HT * VH;
+                document.getElementById("Sueldo").textContent = Sueldo.toLocaleString("es-CL") 
+
+            }
+
+        </script>
+
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    </body>
+</html>
+

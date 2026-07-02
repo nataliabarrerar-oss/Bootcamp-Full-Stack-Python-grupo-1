@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <title>Calculadora de Descuentos</title>
+
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+        <style>
+            body {
+                background-color: white;
+                margin: 0;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="container bg-light p-3 border shadow">
+            <div class="text-dark">
+                <h1>Calculadora de Descuentos</h1>
+                <p>En esta pagina podremos calcular el descuento y obtener el valor final.</p>
+            </div>
+            
+            <div class="input-group mt-3">
+                <label class="input-group-text" for="PP">Precio $ Producto: </label><input type="number" placeholder="Agregue Precio $" id="PP" class="form-control">
+            </div>
+
+            <div class="input-group mt-3">
+                <label class="input-group-text" for="DESCT">Descuento %: </label><input type="number" placeholder="Agregue Descuento %" id="DESCT" class="form-control">
+            </div>
+
+                <div class="col-3 d-grid">
+                    <button class="btn btn-primary" onclick="multiplicar();">Calcular Descuento</button>
+                </div>
+
+                <div class="col-6">
+                     <p class="form-control">Descuento: $<span id="DESCTF"> - </span></p>
+                </div>
+
+                <div class="col-6">
+                     <p class="form-control">Precio Final: $<span id="PPF"> - </span></p>
+                </div>
+
+            </div>
+
+        </div>
+
+        <script>
+            // Declaración de variables PP$, DESCT%, DESCT$, PPF$ 
+            // variables globales
+            let PP, DESCT, DESCTF, PPF;
+
+            function multiplicar() {
+                // Ahora los IDs coinciden con el HTML
+                PP = Number(document.getElementById("PP").value);
+                DESCT = Number(document.getElementById("DESCT").value);
+                
+                // Cálculo del descuento
+                DESCTF = PP * (DESCT / 100); 
+                document.getElementById("DESCTF").textContent = DESCTF.toFixed(2);
+
+                // Cálculo del precio final
+                PPF = PP - DESCTF;
+                document.getElementById("PPF").textContent = PPF.toFixed(2);
+            }
+
+        </script>
+
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    </body>
+</html>
